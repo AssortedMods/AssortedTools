@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+- A multitool now lasts 4.5 times as long as a single tool of its material by default, up from 1.5. The five
+  tools it is crafted from have 5 times between them
+- A config file made by an older version keeps its own value. Set each
+  `multitools.<material>.durabilityModifier` to 4.5, or delete the file, to get the new default
+
 ## 2.0.0
 
 Updated to Minecraft 26.3, for NeoForge and Fabric.
