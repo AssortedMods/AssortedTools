@@ -34,6 +34,6 @@ public class MultitoolsCommonConfig {
     }
 
     private void define(IConfigurationBuilder builder, String name) {
-        this.durabilityModifiers.put(name, builder.defineDouble("multitools." + name + ".durabilityModifier", 1.5F, 0F, 1000F, "The modifier that will be used to calculate the multitool maximum uses. Normal tool material maxUses * this modifier."));
+        this.durabilityModifiers.put(name, builder.defineDouble("multitools." + name + ".durabilityModifier", 4.5F, 0F, 1000F, "The modifier that will be used to calculate the multitool maximum uses. Normal tool material maxUses * this modifier."));
     }
 }

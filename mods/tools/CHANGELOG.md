@@ -1,5 +1,10 @@
 # Changelog
 
+## 13.0.3
+
+- Includes Assorted Multitools 2.0.1. A multitool now lasts 4.5 times as long as a single tool of its
+  material by default, up from 1.5. A config file made by an older version keeps its own value
+
 ## 13.0.2
 
 - Includes Assorted Buckets 2.0.1, Assorted Pokeball 2.0.1, Assorted Shears 2.0.1, Assorted Suits 2.0.2 and
