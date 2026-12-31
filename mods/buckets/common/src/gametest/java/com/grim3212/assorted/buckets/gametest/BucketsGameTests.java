@@ -24,5 +24,6 @@ public final class BucketsGameTests {
         BucketTooltipTests.register(out);
         BucketTagTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
     }
 }

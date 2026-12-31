@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedbuckets/topaz"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedbuckets"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:gems/topaz"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedbuckets/topaz"
     },
     {
       "condition": "assortedlib:part_enabled",

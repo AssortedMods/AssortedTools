@@ -2,6 +2,10 @@
   "neoforge:conditions": [
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedshears/netherite"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedshears"
     }
   ],
@@ -9,6 +13,10 @@
   "addition": "#c:ingots/netherite",
   "base": "assortedshears:diamond_shears",
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedshears/netherite"
+    },
     {
       "condition": "assortedlib:part_enabled",
       "part": "assortedshears"

@@ -31,6 +31,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmultitools/peridot"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmultitools"
     }
   ],
@@ -83,6 +87,10 @@
           ]
         }
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmultitools/peridot"
     },
     {
       "condition": "assortedlib:part_enabled",

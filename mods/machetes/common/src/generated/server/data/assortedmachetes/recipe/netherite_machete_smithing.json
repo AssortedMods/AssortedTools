@@ -2,6 +2,10 @@
   "neoforge:conditions": [
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmachetes/netherite"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmachetes"
     }
   ],
@@ -9,6 +13,10 @@
   "addition": "#c:ingots/netherite",
   "base": "assortedmachetes:diamond_machete",
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmachetes/netherite"
+    },
     {
       "condition": "assortedlib:part_enabled",
       "part": "assortedmachetes"

@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "assortedlib:part_enabled",
+      "part": "assortedgearsets/ruby"
+    },
+    {
       "type": "assortedlib:item_tag_populated",
       "tag": "c:gems/ruby"
     },
@@ -29,6 +33,10 @@
     }
   },
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedgearsets/ruby"
+    },
     {
       "condition": "fabric:tags_populated",
       "registry": "minecraft:item",

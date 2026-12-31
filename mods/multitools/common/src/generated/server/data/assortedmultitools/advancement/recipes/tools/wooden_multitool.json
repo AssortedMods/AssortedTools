@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmultitools/wood"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmultitools"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "minecraft:planks"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmultitools/wood"
     },
     {
       "condition": "assortedlib:part_enabled",

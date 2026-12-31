@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedbuckets/peridot"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedbuckets"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:gems/peridot"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedbuckets/peridot"
     },
     {
       "condition": "assortedlib:part_enabled",

@@ -22,5 +22,6 @@ public final class MachetesGameTests {
         MigrationTests.register(out);
         MacheteTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
     }
 }

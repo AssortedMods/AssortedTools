@@ -1,5 +1,14 @@
 # Changelog
 
+## 12.1.0
+
+- Includes Assorted Buckets 1.1.0, Assorted Gear Sets 1.1.0, Assorted Hammers 1.1.0, Assorted Machetes 1.1.0,
+  Assorted Multitools 1.1.0, Assorted Shears 1.1.0 and Assorted Throwing Spears 1.1.0. Each material can be
+  turned off on its own in each of them, with `materials.<name>.enabled` in that part's config file. Its
+  items leave the creative menu and their recipes stop. Anything already in a world stays
+- Gear Sets no longer has a copper set, as the game has its own. Copper tools, spears and armor already in a
+  world become the game's
+
 ## 12.0.0
 
 - Split into fourteen mods that can also be installed on their own

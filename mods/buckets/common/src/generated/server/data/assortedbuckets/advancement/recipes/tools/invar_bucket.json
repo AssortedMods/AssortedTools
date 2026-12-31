@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedbuckets/invar"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedbuckets"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/invar"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedbuckets/invar"
     },
     {
       "condition": "assortedlib:part_enabled",

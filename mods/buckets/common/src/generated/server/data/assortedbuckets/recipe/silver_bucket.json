@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedbuckets/silver"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedbuckets"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "c:ingots/silver"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedbuckets/silver"
     },
     {
       "condition": "assortedlib:part_enabled",

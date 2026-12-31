@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmachetes/aluminum"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmachetes"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/aluminum"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmachetes/aluminum"
     },
     {
       "condition": "assortedlib:part_enabled",

@@ -23,5 +23,6 @@ public final class ThrowingSpearsGameTests {
         ThrowingSpearTests.register(out);
         SpearEnchantmentTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
     }
 }

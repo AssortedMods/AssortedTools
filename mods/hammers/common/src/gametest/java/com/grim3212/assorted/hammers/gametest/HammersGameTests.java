@@ -22,5 +22,6 @@ public final class HammersGameTests {
         MigrationTests.register(out);
         HammerTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
     }
 }

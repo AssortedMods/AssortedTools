@@ -1,20 +1,31 @@
 package com.grim3212.assorted.gearsets.gametest;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.grim3212.assorted.gearsets.common.item.GearSetsItems;
 import com.grim3212.assorted.gearsets.common.item.MaterialSet;
+import com.grim3212.assorted.lib.conditions.LibParts;
 import com.grim3212.assorted.lib.core.tool.ArmorMaterialConfig;
 import com.grim3212.assorted.lib.util.LibCommonTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -34,6 +45,41 @@ final class MaterialSetTests {
         out.accept("every_material_armor_set_crafts", MaterialSetTests::everyMaterialArmorSetCrafts);
         out.accept("armor_equips_and_protects", MaterialSetTests::armorEquipsAndProtects);
         out.accept("each_tool_shape_swings_like_its_vanilla_shape", MaterialSetTests::eachToolShapeSwingsLikeItsVanillaShape);
+        out.accept("every_material_can_be_turned_off", MaterialSetTests::everyMaterialCanBeTurnedOff);
+    }
+
+    /** Every recipe of a material is conditioned on that material's switch, which is on unless the config says otherwise. */
+    private static void everyMaterialCanBeTurnedOff(GameTestHelper helper) {
+        ResourceManager resources = helper.getLevel().getServer().getResourceManager();
+
+        for (MaterialSet set : GearSetsItems.MATERIALS.values()) {
+            helper.assertTrue(LibParts.isRegistered(set.part()), set.name() + " has no switch");
+            helper.assertTrue(set.enabled(), set.name() + " is off by default");
+
+            List<Identifier> recipes = new ArrayList<>();
+            for (Item item : set.items()) {
+                recipes.add(BuiltInRegistries.ITEM.getKey(item));
+            }
+            recipes.add(BuiltInRegistries.ITEM.getKey(set.axe().get()).withSuffix("_alt"));
+            recipes.add(BuiltInRegistries.ITEM.getKey(set.hoe().get()).withSuffix("_alt"));
+
+            for (Identifier recipe : recipes) {
+                Identifier file = recipe.withPath("recipe/" + recipe.getPath() + ".json");
+                // getResource, not the recipe manager: a recipe whose material tag is empty is not loaded.
+                Resource resource = resources.getResource(file).orElse(null);
+                helper.assertTrue(resource != null, "no recipe " + recipe);
+                try (Reader reader = resource.openAsReader()) {
+                    JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+                    for (String key : List.of("neoforge:conditions", "fabric:load_conditions")) {
+                        helper.assertTrue(json.getAsJsonArray(key).toString().contains("\"part\":\"" + set.part() + "\""), recipe + " ignores the " + set.name() + " switch in " + key);
+                    }
+                } catch (IOException e) {
+                    throw helper.assertionException("could not read " + file + ": " + e);
+                }
+            }
+        }
+
+        helper.succeed();
     }
 
     /**

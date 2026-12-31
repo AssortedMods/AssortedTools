@@ -16,21 +16,26 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
-/** Each extra material's armor and spear numbers; its tool numbers are the shared tier's in Lib. */
+/** Each extra material's switch and its armor and spear numbers; its tool numbers are the shared tier's in Lib. */
 public class GearSetsConfig {
+
+    /** Shared tiers the game has its own tools and armor in, which get no set here. */
+    public static final Set<String> VANILLA_SETS = Set.of("copper");
 
     // Keyed by tier name.
     public final Map<String, SpearConfig> spears = new HashMap<>();
-    public final Map<String, ArmorMaterialConfig> armors = new HashMap<>();
+    public final Map<String, ArmorMaterialConfig> armors = new LinkedHashMap<>();
+    public final MaterialSwitches materials;
 
     public GearSetsConfig() {
         // Needed at registration: items bake their armor and spear values in as they are constructed.
         final IConfigurationBuilder builder = Services.CONFIG.createBuilder(ConfigurationType.NEEDED_AT_REGISTRATION, Constants.MOD_ID + "-common");
 
         extra(builder, "tin", 8, 14, 0.0F, 0.0F, new int[]{1, 3, 5, 2}, SoundEvents.ARMOR_EQUIP_IRON);
-        extra(builder, "copper", 11, 14, 0.0F, 0.0F, new int[]{2, 5, 6, 2}, SoundEvents.ARMOR_EQUIP_IRON);
         extra(builder, "silver", 27, 14, 0.0F, 0.0F, new int[]{3, 6, 8, 3}, SoundEvents.ARMOR_EQUIP_DIAMOND);
         extra(builder, "aluminum", 13, 10, 0.0F, 0.0F, new int[]{2, 5, 6, 2}, SoundEvents.ARMOR_EQUIP_IRON);
         extra(builder, "nickel", 13, 10, 0.0F, 0.0F, new int[]{2, 3, 4, 2}, SoundEvents.ARMOR_EQUIP_IRON);
@@ -46,6 +51,8 @@ public class GearSetsConfig {
         extra(builder, "topaz", 30, 8, 1.0F, 0.0F, new int[]{3, 6, 8, 3}, SoundEvents.ARMOR_EQUIP_DIAMOND);
         extra(builder, "emerald", 32, 14, 2.0F, 0.0F, new int[]{3, 6, 8, 3}, SoundEvents.ARMOR_EQUIP_DIAMOND);
         extra(builder, "peridot", 30, 8, 1.0F, 0.0F, new int[]{3, 6, 8, 3}, SoundEvents.ARMOR_EQUIP_DIAMOND);
+
+        this.materials = new MaterialSwitches(builder, "tools, spear and armor", this.armors.keySet());
 
         builder.setup();
     }
