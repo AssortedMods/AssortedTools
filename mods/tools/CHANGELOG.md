@@ -1,5 +1,11 @@
 # Changelog
 
+## 13.1.0
+
+- Includes Assorted Gear Sets 2.1.0. Each material's set can be turned off on its own in
+  `config/assortedgearsets-common.toml`, and the copper set is gone, as the game has its own. Copper gear
+  already in a world becomes the game's
+
 ## 13.0.3
 
 - Includes Assorted Multitools 2.0.1. A multitool now lasts 4.5 times as long as a single tool of its

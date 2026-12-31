@@ -4,6 +4,7 @@ import com.grim3212.assorted.gearsets.Constants;
 import com.grim3212.assorted.gearsets.common.item.GearSetsItems;
 import com.grim3212.assorted.gearsets.common.item.MaterialSet;
 import com.grim3212.assorted.lib.core.conditions.ConditionalRecipeProvider;
+import com.grim3212.assorted.lib.core.conditions.LibConditionProvider;
 import com.grim3212.assorted.lib.util.LibCommonTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
@@ -33,6 +34,13 @@ public class GearSetsRecipes extends ConditionalRecipeProvider {
         super.buildRecipes();
 
         for (MaterialSet set : GearSetsItems.MATERIALS.values()) {
+            // Its own switch, on top of the part's.
+            LibConditionProvider enabled = partEnabled(set.part());
+            for (Item item : set.items()) {
+                this.addConditions(enabled, id(item));
+            }
+            this.addConditions(enabled, alt(set.axe().get()), alt(set.hoe().get()));
+
             toolSet(set.pickaxe().get(), set.shovel().get(), set.axe().get(), set.hoe().get(), set.sword().get(), set.material());
             armorSet(set.helmet().get(), set.chestplate().get(), set.leggings().get(), set.boots().get(), set.material());
             lungeSpearPattern(set.spear().get(), set.material());
