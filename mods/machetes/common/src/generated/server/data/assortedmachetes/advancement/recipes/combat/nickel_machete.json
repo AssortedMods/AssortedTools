@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmachetes/nickel"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmachetes"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/nickel"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmachetes/nickel"
     },
     {
       "condition": "assortedlib:part_enabled",

@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedhammers/silver"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedhammers"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/silver"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedhammers/silver"
     },
     {
       "condition": "assortedlib:part_enabled",

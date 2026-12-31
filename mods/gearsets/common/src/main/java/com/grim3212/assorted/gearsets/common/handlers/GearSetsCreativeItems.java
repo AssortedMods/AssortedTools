@@ -2,6 +2,7 @@ package com.grim3212.assorted.gearsets.common.handlers;
 
 import com.grim3212.assorted.gearsets.Constants;
 import com.grim3212.assorted.gearsets.common.item.GearSetsItems;
+import com.grim3212.assorted.gearsets.common.item.MaterialSet;
 import com.grim3212.assorted.lib.core.creative.CreativeTabItems;
 import com.grim3212.assorted.lib.core.creative.SharedCreativeTabs;
 import com.grim3212.assorted.lib.family.Families;
@@ -22,7 +23,7 @@ public class GearSetsCreativeItems {
 
     private static List<ItemStack> items() {
         CreativeTabItems items = new CreativeTabItems();
-        GearSetsItems.MATERIALS.values().forEach(set -> set.items().forEach(item -> items.addIfObtainable(item, set.material())));
+        GearSetsItems.MATERIALS.values().stream().filter(MaterialSet::enabled).forEach(set -> set.items().forEach(item -> items.addIfObtainable(item, set.material())));
         return items.getItems();
     }
 }

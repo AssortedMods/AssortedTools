@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/lead"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedthrowingspears"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/lead"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/lead"
     },
     {
       "condition": "assortedlib:part_enabled",

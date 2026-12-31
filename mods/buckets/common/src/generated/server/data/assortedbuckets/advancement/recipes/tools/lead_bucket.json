@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedbuckets/lead"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedbuckets"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/lead"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedbuckets/lead"
     },
     {
       "condition": "assortedlib:part_enabled",

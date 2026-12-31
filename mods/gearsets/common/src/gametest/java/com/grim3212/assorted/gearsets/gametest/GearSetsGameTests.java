@@ -25,6 +25,7 @@ public final class GearSetsGameTests {
         MaterialSetTests.register(out);
         MiningToolTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
         CommonTests.register(out, Constants.MOD_ID);
     }
 }

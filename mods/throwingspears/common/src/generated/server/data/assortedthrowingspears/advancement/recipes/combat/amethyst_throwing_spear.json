@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/amethyst"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedthrowingspears"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:gems/amethyst"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/amethyst"
     },
     {
       "condition": "assortedlib:part_enabled",

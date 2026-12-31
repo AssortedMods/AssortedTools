@@ -26,6 +26,7 @@ public final class BucketsGameTests {
         BucketTooltipTests.register(out);
         BucketTagTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
         CommonTests.register(out, Constants.MOD_ID);
     }
 }

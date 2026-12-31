@@ -8,6 +8,7 @@ import com.grim3212.assorted.lib.platform.Services;
 import com.grim3212.assorted.shears.common.handlers.CoralCutterHandler;
 import com.grim3212.assorted.shears.common.handlers.ShearsCreativeItems;
 import com.grim3212.assorted.shears.common.item.ShearsItems;
+import com.grim3212.assorted.shears.config.ShearsCommonConfig;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -15,6 +16,8 @@ import net.minecraft.resources.ResourceLocation;
  * a loader needs beyond it goes through AssortedLib's {@code Services}.
  */
 public class ShearsCommonMod {
+
+    public static final ShearsCommonConfig COMMON_CONFIG = new ShearsCommonConfig();
 
     public static void init() {
         Constants.LOG.info(Constants.MOD_NAME + " starting up...");

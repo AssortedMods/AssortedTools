@@ -1,5 +1,12 @@
 # Changelog
 
+## 21.1.1.0
+
+- Includes Assorted Buckets 21.1.1.0, Assorted Gear Sets 21.1.1.0, Assorted Hammers 21.1.1.0, Assorted Machetes 21.1.1.0,
+  Assorted Multitools 21.1.1.0, Assorted Shears 21.1.1.0 and Assorted Throwing Spears 21.1.1.0. Each material can be
+  turned off on its own in each of them, with `materials.<name>.enabled` in that part's config file. Its
+  items leave the creative menu and their recipes stop. Anything already in a world stays
+
 ## 21.1.0.1
 
 - Includes Assorted Multitools 21.1.0.1. A multitool now lasts 4.5 times as long as a single tool of its

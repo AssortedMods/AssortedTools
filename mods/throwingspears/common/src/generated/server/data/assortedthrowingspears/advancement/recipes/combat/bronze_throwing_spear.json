@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/bronze"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedthrowingspears"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/bronze"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/bronze"
     },
     {
       "condition": "assortedlib:part_enabled",

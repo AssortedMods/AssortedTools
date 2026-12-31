@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmachetes/emerald"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmachetes"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "c:gems/emerald"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmachetes/emerald"
     },
     {
       "condition": "assortedlib:part_enabled",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 21.1.1.0
+
+- Each material's set can be turned off on its own in `config/assortedgearsets-common.toml`, with
+  `materials.<name>.enabled`. Its items leave the creative menu and their recipes stop. Anything already in a world
+  stays
+
 ## 21.1.0.0
 
 First release for Minecraft 1.21.1, for NeoForge and Fabric. Releases for 1.21.1 are numbered 21.1.x.y, where 21.1 is the Minecraft version.

@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/stone"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedthrowingspears"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "minecraft:stone_tool_materials"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/stone"
     },
     {
       "condition": "assortedlib:part_enabled",

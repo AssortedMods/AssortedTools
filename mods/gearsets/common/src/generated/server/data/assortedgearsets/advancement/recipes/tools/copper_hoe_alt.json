@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "assortedlib:part_enabled",
+      "part": "assortedgearsets/copper"
+    },
+    {
       "type": "assortedlib:item_tag_populated",
       "tag": "c:ingots/copper"
     },
@@ -29,6 +33,10 @@
     }
   },
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedgearsets/copper"
+    },
     {
       "condition": "fabric:tags_populated",
       "registry": "minecraft:item",

@@ -2,6 +2,7 @@ package com.grim3212.assorted.hammers;
 
 import com.grim3212.assorted.hammers.common.handlers.HammersCreativeItems;
 import com.grim3212.assorted.hammers.common.item.HammersItems;
+import com.grim3212.assorted.hammers.config.HammersCommonConfig;
 import com.grim3212.assorted.lib.family.Families;
 import com.grim3212.assorted.lib.migration.MovedIds;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +12,8 @@ import net.minecraft.resources.ResourceLocation;
  * a loader needs beyond it goes through AssortedLib's {@code Services}.
  */
 public class HammersCommonMod {
+
+    public static final HammersCommonConfig COMMON_CONFIG = new HammersCommonConfig();
 
     public static void init() {
         Constants.LOG.info(Constants.MOD_NAME + " starting up...");
