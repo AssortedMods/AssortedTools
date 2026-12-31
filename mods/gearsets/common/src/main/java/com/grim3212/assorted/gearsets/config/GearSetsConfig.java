@@ -12,14 +12,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Each extra material's armor numbers; its tool numbers are the shared tier's in Lib. */
 public class GearSetsConfig {
 
     // Keyed by tier name.
-    public final Map<String, ArmorMaterialConfig> armors = new HashMap<>();
+    public final Map<String, ArmorMaterialConfig> armors = new LinkedHashMap<>();
+    public final MaterialSwitches materials;
 
     public GearSetsConfig() {
         // Needed at registration: items bake their armor values in as they are constructed.
@@ -42,6 +43,8 @@ public class GearSetsConfig {
         extra(builder, "topaz", 30, 8, 1.0F, 0.0F, new int[]{3, 6, 8, 3}, SoundEvents.ARMOR_EQUIP_DIAMOND);
         extra(builder, "emerald", 32, 14, 2.0F, 0.0F, new int[]{3, 6, 8, 3}, SoundEvents.ARMOR_EQUIP_DIAMOND);
         extra(builder, "peridot", 30, 8, 1.0F, 0.0F, new int[]{3, 6, 8, 3}, SoundEvents.ARMOR_EQUIP_DIAMOND);
+
+        this.materials = new MaterialSwitches(builder, "tools and armor", this.armors.keySet());
 
         builder.setup();
     }

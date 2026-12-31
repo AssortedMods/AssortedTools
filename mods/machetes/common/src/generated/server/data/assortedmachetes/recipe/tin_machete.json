@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmachetes/tin"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmachetes"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "c:ingots/tin"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmachetes/tin"
     },
     {
       "condition": "assortedlib:part_enabled",

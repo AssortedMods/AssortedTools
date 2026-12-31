@@ -25,6 +25,7 @@ public final class ThrowingSpearsGameTests {
         ThrowingSpearTests.register(out);
         SpearEnchantmentTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
         CommonTests.register(out, Constants.MOD_ID);
     }
 }

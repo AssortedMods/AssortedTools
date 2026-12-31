@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedshears/wood"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedshears"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "minecraft:planks"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedshears/wood"
     },
     {
       "condition": "assortedlib:part_enabled",

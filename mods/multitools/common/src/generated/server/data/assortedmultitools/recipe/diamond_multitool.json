@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmultitools/diamond"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmultitools"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "c:gems/diamond"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmultitools/diamond"
     },
     {
       "condition": "assortedlib:part_enabled",

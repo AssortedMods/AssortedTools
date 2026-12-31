@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedshears/netherite"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedshears"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "c:ingots/netherite"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedshears/netherite"
     },
     {
       "condition": "assortedlib:part_enabled",

@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedhammers/platinum"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedhammers"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "c:ingots/platinum"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedhammers/platinum"
     },
     {
       "condition": "assortedlib:part_enabled",

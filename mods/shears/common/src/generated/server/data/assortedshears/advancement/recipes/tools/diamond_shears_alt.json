@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedshears/diamond"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedshears"
     }
   ],
@@ -45,6 +49,10 @@
       "values": [
         "c:gems/diamond"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedshears/diamond"
     },
     {
       "condition": "assortedlib:part_enabled",

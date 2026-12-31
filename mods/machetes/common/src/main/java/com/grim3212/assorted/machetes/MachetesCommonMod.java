@@ -4,6 +4,7 @@ import com.grim3212.assorted.lib.family.Families;
 import com.grim3212.assorted.lib.migration.MovedIds;
 import com.grim3212.assorted.machetes.common.handlers.MachetesCreativeItems;
 import com.grim3212.assorted.machetes.common.item.MachetesItems;
+import com.grim3212.assorted.machetes.config.MachetesCommonConfig;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -11,6 +12,8 @@ import net.minecraft.resources.ResourceLocation;
  * a loader needs beyond it goes through AssortedLib's {@code Services}.
  */
 public class MachetesCommonMod {
+
+    public static final MachetesCommonConfig COMMON_CONFIG = new MachetesCommonConfig();
 
     public static void init() {
         Constants.LOG.info(Constants.MOD_NAME + " starting up...");
