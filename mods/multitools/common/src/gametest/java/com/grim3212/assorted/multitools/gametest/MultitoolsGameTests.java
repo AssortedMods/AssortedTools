@@ -22,5 +22,6 @@ public final class MultitoolsGameTests {
         MigrationTests.register(out);
         MultitoolTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
     }
 }

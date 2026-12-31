@@ -39,7 +39,7 @@ public class GearSetsItemTagProvider extends LibItemTagProvider {
         super(output, lookup, blockTags);
     }
 
-    /** Every material given a c:<kind>/<material> tag here, once each, for the language provider to name; copper is both vanilla's and one of ours. */
+    /** Every material given a c:<kind>/<material> tag here, once each, for the language provider to name. */
     public static Set<String> materialToolNames() {
         Set<String> materials = new TreeSet<>(VANILLA_TOOLS.keySet());
         materials.addAll(GearSetsItems.MATERIALS.keySet());

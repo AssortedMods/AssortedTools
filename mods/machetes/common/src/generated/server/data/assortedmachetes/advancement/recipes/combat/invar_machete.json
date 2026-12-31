@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmachetes/invar"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmachetes"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/invar"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmachetes/invar"
     },
     {
       "condition": "assortedlib:part_enabled",

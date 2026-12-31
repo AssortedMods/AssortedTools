@@ -6,6 +6,8 @@ import com.grim3212.assorted.lib.core.tool.ToolTier;
 import com.grim3212.assorted.lib.core.tool.ToolTiers;
 import com.grim3212.assorted.lib.platform.Services;
 import com.grim3212.assorted.multitools.Constants;
+import java.util.List;
+import java.util.ArrayList;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,6 +17,7 @@ public class MultitoolsCommonConfig {
 
     // Keyed by tier name.
     private final Map<String, Supplier<Double>> durabilityModifiers = new HashMap<>();
+    public final MaterialSwitches materials;
 
     public MultitoolsCommonConfig() {
         // Needed at registration: a multitool bakes its durability in as it is constructed.
@@ -25,6 +28,10 @@ public class MultitoolsCommonConfig {
             define(builder, tier.getName());
         }
         tiers.extras().keySet().forEach(name -> define(builder, name));
+        List<String> names = new ArrayList<>();
+        tiers.vanilla().forEach(tier -> names.add(tier.getName()));
+        names.addAll(tiers.extras().keySet());
+        this.materials = new MaterialSwitches(builder, "multitool", names);
 
         builder.setup();
     }

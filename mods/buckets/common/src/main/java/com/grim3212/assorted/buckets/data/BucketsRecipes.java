@@ -1,8 +1,11 @@
 package com.grim3212.assorted.buckets.data;
 
 import com.grim3212.assorted.buckets.Constants;
+import com.grim3212.assorted.buckets.common.item.BetterBucketItem;
 import com.grim3212.assorted.buckets.common.item.BucketsItems;
+import com.grim3212.assorted.buckets.config.MaterialSwitches;
 import com.grim3212.assorted.lib.core.conditions.ConditionalRecipeProvider;
+import com.grim3212.assorted.lib.core.conditions.LibConditionProvider;
 import com.grim3212.assorted.lib.util.LibCommonTags;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -21,7 +24,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
@@ -51,6 +53,7 @@ public class BucketsRecipes extends ConditionalRecipeProvider {
         bucketPattern(BucketsItems.NETHERITE.bucket().get(), LibCommonTags.Items.INGOTS_NETHERITE);
         BucketsItems.EXTRAS.forEach(pair -> bucketPattern(pair.bucket().get(), pair.tier().getRepairItems()));
 
+        this.addConditions(switchedOn(BucketsItems.NETHERITE.bucket().get()), Identifier.parse(id(BucketsItems.NETHERITE.bucket().get()) + "_smithing"));
         SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(BucketsItems.DIAMOND.bucket().get()), this.tag(LibCommonTags.Items.INGOTS_NETHERITE), RecipeCategory.TOOLS, BucketsItems.NETHERITE.bucket().get())
                 .unlocks("has_netherite_ingot", has(LibCommonTags.Items.INGOTS_NETHERITE)).save(this.output, recipeKey(Identifier.parse(id(BucketsItems.NETHERITE.bucket().get()) + "_smithing")));
 
@@ -59,11 +62,17 @@ public class BucketsRecipes extends ConditionalRecipeProvider {
                 .pattern("AAA").pattern("BEB").pattern("CCC").unlockedBy("has_egg", has(LibCommonTags.Items.EGGS)).save(this.output, recipeKey(prefix("cake_alt")));
     }
 
-    private void bucketPattern(ItemLike output, TagKey<Item> input) {
+    private void bucketPattern(BetterBucketItem output, TagKey<Item> input) {
         Identifier id = id(output.asItem());
         this.addConditions(itemTagExists(input), id);
+        this.addConditions(switchedOn(output), id);
 
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.TOOLS, output).define('I', input).pattern("I I").pattern(" I ").unlockedBy("has_item", has(input)).save(this.output, recipeKey(id));
+    }
+
+    /** The condition that a bucket's material is switched on in the config. */
+    private LibConditionProvider switchedOn(BetterBucketItem output) {
+        return partEnabled(MaterialSwitches.part(output.getToolTier().getName()));
     }
 
     private static ResourceKey<Recipe<?>> recipeKey(Identifier id) {

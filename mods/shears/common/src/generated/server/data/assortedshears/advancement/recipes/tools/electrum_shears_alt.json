@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedshears/electrum"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedshears"
     }
   ],
@@ -45,6 +49,10 @@
       "values": [
         "c:ingots/electrum"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedshears/electrum"
     },
     {
       "condition": "assortedlib:part_enabled",

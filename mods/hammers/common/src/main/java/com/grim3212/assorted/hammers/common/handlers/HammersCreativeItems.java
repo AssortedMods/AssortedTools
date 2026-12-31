@@ -1,6 +1,7 @@
 package com.grim3212.assorted.hammers.common.handlers;
 
 import com.grim3212.assorted.hammers.Constants;
+import com.grim3212.assorted.hammers.HammersCommonMod;
 import com.grim3212.assorted.hammers.common.item.HammersItems;
 import com.grim3212.assorted.lib.core.creative.CreativeTabItems;
 import com.grim3212.assorted.lib.core.creative.SharedCreativeTabs;
@@ -22,7 +23,7 @@ public class HammersCreativeItems {
 
     private static List<ItemStack> items() {
         CreativeTabItems items = new CreativeTabItems();
-        HammersItems.hammers().forEach(hammer -> items.addIfObtainable(hammer, hammer.getToolTier().getRepairItems()));
+        HammersItems.hammers().stream().filter(hammer -> HammersCommonMod.COMMON_CONFIG.materials.isEnabled(hammer.getToolTier().getName())).forEach(hammer -> items.addIfObtainable(hammer, hammer.getToolTier().getRepairItems()));
         return items.getItems();
     }
 }

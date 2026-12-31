@@ -6,7 +6,9 @@ import com.grim3212.assorted.lib.core.tool.ToolTiers;
 import com.grim3212.assorted.lib.util.LibCommonTags;
 import com.grim3212.assorted.multitools.Constants;
 import com.grim3212.assorted.multitools.api.MultitoolsTags;
+import com.grim3212.assorted.multitools.common.item.MultiToolItem;
 import com.grim3212.assorted.multitools.common.item.MultitoolsItems;
+import com.grim3212.assorted.multitools.config.MaterialSwitches;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -58,13 +60,15 @@ public class MultitoolsRecipes extends ConditionalRecipeProvider {
 
         ToolTiers.get().extras().forEach((name, tier) -> extraMultiTool(MultitoolsItems.EXTRA_MULTITOOLS.get(name).get(), name, tier.getRepairItems()));
 
+        this.addConditions(switchedOn(MultitoolsItems.NETHERITE_MULTITOOL.get()), Identifier.parse(id(MultitoolsItems.NETHERITE_MULTITOOL.get()) + "_smithing"));
         SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(MultitoolsItems.DIAMOND_MULTITOOL.get()), Ingredient.of(Blocks.NETHERITE_BLOCK), RecipeCategory.TOOLS, MultitoolsItems.NETHERITE_MULTITOOL.get())
                 .unlocks("has_netherite_block", has(Blocks.NETHERITE_BLOCK)).save(this.output, recipeKey(Identifier.parse(id(MultitoolsItems.NETHERITE_MULTITOOL.get()) + "_smithing")));
     }
 
-    private void multiTool(ItemLike output, TagKey<Item> input, ItemLike pickaxe, ItemLike shovel, ItemLike axe, ItemLike hoe, ItemLike sword) {
+    private void multiTool(MultiToolItem output, TagKey<Item> input, ItemLike pickaxe, ItemLike shovel, ItemLike axe, ItemLike hoe, ItemLike sword) {
         Identifier id = id(output.asItem());
         this.addConditions(itemTagExists(input), id);
+        this.addConditions(switchedOn(output), id);
 
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.TOOLS, output).requires(pickaxe).requires(shovel).requires(axe).requires(hoe).requires(sword)
                 .requires(this.tag(input)).requires(this.tag(input)).requires(this.tag(input)).requires(this.tag(input))
@@ -75,7 +79,7 @@ public class MultitoolsRecipes extends ConditionalRecipeProvider {
      * The five tools come from their {@code c:<kind>/<material>} tags rather than items, so this mod does not need
      * Assorted Gear Sets; the recipe only loads once some mod fills all five and the material itself.
      */
-    private void extraMultiTool(ItemLike output, String material, TagKey<Item> input) {
+    private void extraMultiTool(MultiToolItem output, String material, TagKey<Item> input) {
         Identifier id = id(output.asItem());
         List<LibConditionProvider> conditions = new ArrayList<>(List.of(itemTagExists(input)));
         ShapelessRecipeBuilder builder = ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.TOOLS, output);
@@ -85,9 +89,15 @@ public class MultitoolsRecipes extends ConditionalRecipeProvider {
             builder.requires(this.tag(tools));
         }
         this.addConditions(and(conditions.toArray(LibConditionProvider[]::new)), id);
+        this.addConditions(switchedOn(output), id);
 
         builder.requires(this.tag(input)).requires(this.tag(input)).requires(this.tag(input)).requires(this.tag(input))
                 .unlockedBy("has_item", has(input)).save(this.output, recipeKey(id));
+    }
+
+    /** The condition that a multitool's material is switched on in the config. */
+    private LibConditionProvider switchedOn(MultiToolItem output) {
+        return partEnabled(MaterialSwitches.part(output.getToolTier().getName()));
     }
 
     private static ResourceKey<Recipe<?>> recipeKey(Identifier id) {

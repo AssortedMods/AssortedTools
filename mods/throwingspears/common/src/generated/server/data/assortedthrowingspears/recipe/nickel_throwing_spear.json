@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/nickel"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedthrowingspears"
     }
   ],
@@ -18,6 +22,10 @@
       "values": [
         "c:ingots/nickel"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/nickel"
     },
     {
       "condition": "assortedlib:part_enabled",

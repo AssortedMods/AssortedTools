@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Each material's hammer can be turned off on its own in `config/assortedhammers-common.toml`, with
+  `materials.<name>.enabled`. It leaves the creative menu and its recipes stop. Anything already in a world
+  stays
+
 ## 1.0.0
 
 - First release as its own mod. It used to only be part of Assorted Tools

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "assortedgearsets:dropped_sets_load_as_vanilla",
+  "structure": "assortedgearsets:test_box",
+  "max_ticks": 1,
+  "setup_ticks": 0,
+  "required": true
+}
