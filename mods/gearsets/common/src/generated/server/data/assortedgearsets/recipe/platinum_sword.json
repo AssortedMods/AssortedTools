@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "assortedlib:part_enabled",
+      "part": "assortedgearsets/platinum"
+    },
+    {
       "type": "assortedlib:item_tag_populated",
       "tag": "c:ingots/platinum"
     },
@@ -12,6 +16,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedgearsets/platinum"
+    },
     {
       "condition": "fabric:tags_populated",
       "registry": "minecraft:item",

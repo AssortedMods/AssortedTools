@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedhammers/lead"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedhammers"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/lead"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedhammers/lead"
     },
     {
       "condition": "assortedlib:part_enabled",

@@ -2,10 +2,12 @@ package com.grim3212.assorted.gearsets.common.item;
 
 import com.grim3212.assorted.gearsets.Constants;
 import com.grim3212.assorted.gearsets.GearSetsCommonMod;
+import com.grim3212.assorted.gearsets.config.GearSetsConfig;
 import com.grim3212.assorted.gearsets.config.SpearConfig;
 import com.grim3212.assorted.lib.core.tool.ArmorMaterialConfig;
 import com.grim3212.assorted.lib.core.tool.ToolTier;
 import com.grim3212.assorted.lib.core.tool.ToolTiers;
+import com.grim3212.assorted.lib.platform.Services;
 import com.grim3212.assorted.lib.registry.IRegistryObject;
 import com.grim3212.assorted.lib.registry.RegistryProvider;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -22,11 +25,29 @@ public class GearSetsItems {
 
     public static final RegistryProvider<Item> ITEMS = RegistryProvider.create(Registries.ITEM, Constants.MOD_ID).aliasFrom(Constants.FAMILY_ID);
 
-    /** Every extra material's set, keyed by the material's name, in the shared tiers' order. */
+    /** The pieces of a set, as the ends of their ids. */
+    public static final List<String> PIECES = List.of("sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate", "leggings", "boots");
+
+    /** Every extra material's set, keyed by the material's name, in the shared tiers' order. None for a material the game has its own set of. */
     public static final Map<String, MaterialSet> MATERIALS = new LinkedHashMap<>();
 
     static {
-        ToolTiers.get().extras().forEach((name, tier) -> MATERIALS.put(name, materialSet(tier)));
+        ToolTiers.get().extras().forEach((name, tier) -> {
+            if (GearSetsConfig.VANILLA_SETS.contains(name)) {
+                becomeVanilla(name);
+            } else {
+                MATERIALS.put(name, materialSet(tier));
+            }
+        });
+    }
+
+    /** A set this mod used to add, in a world saved then, loads as the game's own, which has the same ids under {@code minecraft}. */
+    private static void becomeVanilla(String name) {
+        for (String piece : PIECES) {
+            Identifier vanilla = Identifier.withDefaultNamespace(name + "_" + piece);
+            Services.REGISTRY_FACTORY.alias(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.MOD_ID, vanilla.getPath()), vanilla);
+            Services.REGISTRY_FACTORY.alias(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.FAMILY_ID, vanilla.getPath()), vanilla);
+        }
     }
 
     private static MaterialSet materialSet(ToolTier tier) {

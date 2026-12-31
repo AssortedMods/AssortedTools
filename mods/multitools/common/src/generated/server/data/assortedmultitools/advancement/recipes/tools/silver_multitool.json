@@ -31,6 +31,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmultitools/silver"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmultitools"
     }
   ],
@@ -100,6 +104,10 @@
           ]
         }
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmultitools/silver"
     },
     {
       "condition": "assortedlib:part_enabled",

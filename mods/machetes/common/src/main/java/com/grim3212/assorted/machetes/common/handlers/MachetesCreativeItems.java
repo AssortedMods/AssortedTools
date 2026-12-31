@@ -4,6 +4,7 @@ import com.grim3212.assorted.lib.core.creative.CreativeTabItems;
 import com.grim3212.assorted.lib.core.creative.SharedCreativeTabs;
 import com.grim3212.assorted.lib.family.Families;
 import com.grim3212.assorted.machetes.Constants;
+import com.grim3212.assorted.machetes.MachetesCommonMod;
 import com.grim3212.assorted.machetes.common.item.MachetesItems;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -22,7 +23,7 @@ public class MachetesCreativeItems {
 
     private static List<ItemStack> items() {
         CreativeTabItems items = new CreativeTabItems();
-        MachetesItems.machetes().forEach(machete -> items.addIfObtainable(machete, machete.getToolTier().getRepairItems()));
+        MachetesItems.machetes().stream().filter(machete -> MachetesCommonMod.COMMON_CONFIG.materials.isEnabled(machete.getToolTier().getName())).forEach(machete -> items.addIfObtainable(machete, machete.getToolTier().getRepairItems()));
         return items.getItems();
     }
 }

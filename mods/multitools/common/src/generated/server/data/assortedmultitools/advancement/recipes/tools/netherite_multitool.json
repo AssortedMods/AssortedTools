@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmultitools/netherite"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmultitools"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/netherite"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmultitools/netherite"
     },
     {
       "condition": "assortedlib:part_enabled",

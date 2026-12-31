@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Each material's pair of shears can be turned off on its own in `config/assortedshears-common.toml`, with
+  `materials.<name>.enabled`. It leaves the creative menu and its recipes stop. Anything already in a world
+  stays
+
 ## 2.0.1
 
 - Coral mined with a tool that has neither Silk Touch nor Coral Cutter dies as in vanilla, instead of dropping live coral

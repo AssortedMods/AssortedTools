@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0
+
+- Each material's set can be turned off on its own in `config/assortedgearsets-common.toml`, with
+  `materials.<name>.enabled`. Its items leave the creative menu and its recipes stop. Anything already in a
+  world stays
+- Copper tools, spear and armor are gone, as the game has its own. Any already in a world become the
+  game's, keeping their damage and enchantments
+
 ## 2.0.0
 
 Updated to Minecraft 26.3, for NeoForge and Fabric.

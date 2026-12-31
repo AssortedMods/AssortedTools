@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedshears/aluminum"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedshears"
     }
   ],
@@ -45,6 +49,10 @@
       "values": [
         "c:ingots/aluminum"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedshears/aluminum"
     },
     {
       "condition": "assortedlib:part_enabled",
