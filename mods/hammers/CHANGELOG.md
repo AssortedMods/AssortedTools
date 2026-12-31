@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Each material's hammer can be turned off on its own in `config/assortedhammers-common.toml`, with
+  `materials.<name>.enabled`. It leaves the creative menu and its recipes stop. Anything already in a world
+  stays
+
 ## 2.0.0
 
 Updated to Minecraft 26.3, for NeoForge and Fabric.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Each material's multitool can be turned off on its own in `config/assortedmultitools-common.toml`, with
+  `materials.<name>.enabled`. It leaves the creative menu and its recipes stop. Anything already in a world
+  stays
+
 ## 2.0.1
 
 - A multitool now lasts 4.5 times as long as a single tool of its material by default, up from 1.5. The five

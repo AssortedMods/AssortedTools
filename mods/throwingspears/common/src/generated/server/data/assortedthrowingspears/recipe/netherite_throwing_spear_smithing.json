@@ -2,6 +2,10 @@
   "neoforge:conditions": [
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/netherite"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedthrowingspears"
     }
   ],
@@ -9,6 +13,10 @@
   "addition": "#c:ingots/netherite",
   "base": "assortedthrowingspears:diamond_throwing_spear",
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedthrowingspears/netherite"
+    },
     {
       "condition": "assortedlib:part_enabled",
       "part": "assortedthrowingspears"

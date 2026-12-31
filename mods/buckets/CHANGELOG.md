@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Each material's bucket can be turned off on its own in `config/assortedbuckets-common.toml`, with
+  `materials.<name>.enabled`. The milk bucket goes with it. It leaves the creative menu and its recipes stop. Anything already in a world
+  stays
+
 ## 2.0.1
 
 - A bucket set to a milking level above 2 in the config no longer crashes when milking

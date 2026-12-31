@@ -25,6 +25,7 @@ public final class ShearsGameTests {
         ShearsTests.register(out);
         CoralCutterTests.register(out);
         FamilyTests.register(out);
+        MaterialSwitchTests.register(out);
         CommonTests.register(out, Constants.MOD_ID);
     }
 }

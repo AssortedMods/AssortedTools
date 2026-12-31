@@ -6,7 +6,7 @@ import com.grim3212.assorted.lib.config.IConfigurationBuilder;
 import com.grim3212.assorted.lib.core.tool.ToolTier;
 import com.grim3212.assorted.lib.platform.Services;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -14,7 +14,8 @@ public class BucketsConfig {
 
     public final Supplier<Boolean> allowPartialBucketAmounts;
     /** Keyed by tier name. */
-    public final Map<String, BucketConfig> buckets = new HashMap<>();
+    public final Map<String, BucketConfig> buckets = new LinkedHashMap<>();
+    public final MaterialSwitches materials;
 
     public BucketsConfig() {
         // Needed at registration: a bucket bakes its capacity into its default component as it is constructed.
@@ -45,6 +46,8 @@ public class BucketsConfig {
         bucket(builder, "topaz", 8, 0);
         bucket(builder, "emerald", 10, 1);
         bucket(builder, "peridot", 8, 0);
+
+        this.materials = new MaterialSwitches(builder, "bucket and milk bucket", this.buckets.keySet());
 
         builder.setup();
     }

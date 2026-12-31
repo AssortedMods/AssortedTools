@@ -4,7 +4,6 @@ import com.grim3212.assorted.gearsets.Constants;
 import com.grim3212.assorted.gearsets.GearSetsCommonMod;
 import com.grim3212.assorted.gearsets.config.GearSetsConfig;
 import com.grim3212.assorted.gearsets.config.SpearConfig;
-import com.grim3212.assorted.lib.conditions.LibParts;
 import com.grim3212.assorted.lib.core.tool.ArmorMaterialConfig;
 import com.grim3212.assorted.lib.core.tool.ToolTier;
 import com.grim3212.assorted.lib.core.tool.ToolTiers;
@@ -37,9 +36,7 @@ public class GearSetsItems {
             if (GearSetsConfig.VANILLA_SETS.contains(name)) {
                 becomeVanilla(name);
             } else {
-                MaterialSet set = materialSet(tier);
-                MATERIALS.put(name, set);
-                LibParts.register(set.part(), set::enabled);
+                MATERIALS.put(name, materialSet(tier));
             }
         });
     }

@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedshears/stone"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedshears"
     }
   ],
@@ -45,6 +49,10 @@
       "values": [
         "minecraft:stone_tool_materials"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedshears/stone"
     },
     {
       "condition": "assortedlib:part_enabled",

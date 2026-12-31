@@ -2,9 +2,12 @@
 
 ## 13.1.0
 
-- Includes Assorted Gear Sets 2.1.0. Each material's set can be turned off on its own in
-  `config/assortedgearsets-common.toml`, and the copper set is gone, as the game has its own. Copper gear
-  already in a world becomes the game's
+- Includes Assorted Buckets 2.1.0, Assorted Gear Sets 2.1.0, Assorted Hammers 2.1.0, Assorted Machetes 2.1.0,
+  Assorted Multitools 2.1.0, Assorted Shears 2.1.0 and Assorted Throwing Spears 2.1.0. Each material can be
+  turned off on its own in each of them, with `materials.<name>.enabled` in that part's config file. Its
+  items leave the creative menu and their recipes stop. Anything already in a world stays
+- Gear Sets no longer has a copper set, as the game has its own. Copper tools, spears and armor already in a
+  world become the game's
 
 ## 13.0.3
 

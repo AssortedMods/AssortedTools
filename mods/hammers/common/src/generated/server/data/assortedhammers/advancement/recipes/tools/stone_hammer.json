@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedhammers/stone"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedhammers"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "minecraft:stone_tool_materials"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedhammers/stone"
     },
     {
       "condition": "assortedlib:part_enabled",

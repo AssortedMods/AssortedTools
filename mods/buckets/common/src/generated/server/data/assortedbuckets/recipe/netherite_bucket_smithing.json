@@ -2,6 +2,10 @@
   "neoforge:conditions": [
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedbuckets/netherite"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedbuckets"
     }
   ],
@@ -9,6 +13,10 @@
   "addition": "#c:ingots/netherite",
   "base": "assortedbuckets:diamond_bucket",
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedbuckets/netherite"
+    },
     {
       "condition": "assortedlib:part_enabled",
       "part": "assortedbuckets"

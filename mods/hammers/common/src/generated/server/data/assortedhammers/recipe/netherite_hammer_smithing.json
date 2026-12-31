@@ -2,6 +2,10 @@
   "neoforge:conditions": [
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedhammers/netherite"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedhammers"
     }
   ],
@@ -9,6 +13,10 @@
   "addition": "#c:ingots/netherite",
   "base": "assortedhammers:diamond_hammer",
   "fabric:load_conditions": [
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedhammers/netherite"
+    },
     {
       "condition": "assortedlib:part_enabled",
       "part": "assortedhammers"

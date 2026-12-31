@@ -6,6 +6,10 @@
     },
     {
       "type": "assortedlib:part_enabled",
+      "part": "assortedmultitools/gold"
+    },
+    {
+      "type": "assortedlib:part_enabled",
       "part": "assortedmultitools"
     }
   ],
@@ -35,6 +39,10 @@
       "values": [
         "c:ingots/gold"
       ]
+    },
+    {
+      "condition": "assortedlib:part_enabled",
+      "part": "assortedmultitools/gold"
     },
     {
       "condition": "assortedlib:part_enabled",

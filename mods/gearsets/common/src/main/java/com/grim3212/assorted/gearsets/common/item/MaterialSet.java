@@ -1,7 +1,7 @@
 package com.grim3212.assorted.gearsets.common.item;
 
-import com.grim3212.assorted.gearsets.Constants;
 import com.grim3212.assorted.gearsets.GearSetsCommonMod;
+import com.grim3212.assorted.gearsets.config.MaterialSwitches;
 import com.grim3212.assorted.lib.core.tool.ArmorMaterialConfig;
 import com.grim3212.assorted.lib.core.tool.ToolTier;
 import com.grim3212.assorted.lib.registry.IRegistryObject;
@@ -24,12 +24,12 @@ public record MaterialSet(ToolTier tier, ArmorMaterialConfig armor, TagKey<Item>
 
     /** The name this set's switch goes by in a recipe's {@code assortedlib:part_enabled} condition. */
     public String part() {
-        return Constants.MOD_ID + "/" + name();
+        return MaterialSwitches.part(name());
     }
 
     /** Whether the config has this set switched on. */
     public boolean enabled() {
-        return GearSetsCommonMod.COMMON_CONFIG.isEnabled(name());
+        return GearSetsCommonMod.COMMON_CONFIG.materials.isEnabled(name());
     }
 
     /** In the creative tab's order. */

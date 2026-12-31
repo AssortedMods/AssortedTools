@@ -1,8 +1,11 @@
 package com.grim3212.assorted.hammers.data;
 
 import com.grim3212.assorted.hammers.Constants;
+import com.grim3212.assorted.hammers.common.item.HammerItem;
 import com.grim3212.assorted.hammers.common.item.HammersItems;
+import com.grim3212.assorted.hammers.config.MaterialSwitches;
 import com.grim3212.assorted.lib.core.conditions.ConditionalRecipeProvider;
+import com.grim3212.assorted.lib.core.conditions.LibConditionProvider;
 import com.grim3212.assorted.lib.core.tool.ToolTiers;
 import com.grim3212.assorted.lib.util.LibCommonTags;
 import net.minecraft.advancements.Advancement;
@@ -19,7 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.ItemLike;
 
 public class HammersRecipes extends ConditionalRecipeProvider {
 
@@ -45,15 +47,22 @@ public class HammersRecipes extends ConditionalRecipeProvider {
 
         ToolTiers.get().extras().forEach((name, tier) -> hammerPattern(HammersItems.EXTRA_HAMMERS.get(name).get(), tier.getRepairItems()));
 
+        this.addConditions(switchedOn(HammersItems.NETHERITE_HAMMER.get()), Identifier.parse(id(HammersItems.NETHERITE_HAMMER.get()) + "_smithing"));
         SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(HammersItems.DIAMOND_HAMMER.get()), this.tag(LibCommonTags.Items.INGOTS_NETHERITE), RecipeCategory.TOOLS, HammersItems.NETHERITE_HAMMER.get())
                 .unlocks("has_netherite_ingot", has(LibCommonTags.Items.INGOTS_NETHERITE)).save(this.output, recipeKey(Identifier.parse(id(HammersItems.NETHERITE_HAMMER.get()) + "_smithing")));
     }
 
-    private void hammerPattern(ItemLike output, TagKey<Item> input) {
+    private void hammerPattern(HammerItem output, TagKey<Item> input) {
         Identifier id = id(output.asItem());
         this.addConditions(itemTagExists(input), id);
+        this.addConditions(switchedOn(output), id);
 
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.TOOLS, output).define('S', LibCommonTags.Items.RODS_WOODEN).define('I', input).pattern("III").pattern("ISI").pattern(" S ").unlockedBy("has_item", has(input)).save(this.output, recipeKey(id));
+    }
+
+    /** The condition that a hammer's material is switched on in the config. */
+    private LibConditionProvider switchedOn(HammerItem output) {
+        return partEnabled(MaterialSwitches.part(output.getToolTier().getName()));
     }
 
     private static ResourceKey<Recipe<?>> recipeKey(Identifier id) {
