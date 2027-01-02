@@ -8,11 +8,14 @@ import com.grim3212.assorted.wands.common.item.WandMiningItem;
 import com.grim3212.assorted.wands.common.item.WandsItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -32,6 +35,7 @@ final class WandTests {
     static void register(BiConsumer<String, Consumer<GameTestHelper>> out) {
         out.accept("mining_wand_cycles_and_mines", WandTests::miningWandCyclesAndMines);
         out.accept("building_wand_builds_and_consumes_blocks", WandTests::buildingWandBuildsAndConsumesBlocks);
+        out.accept("building_wand_charges_for_every_part_of_a_block", WandTests::buildingWandChargesForEveryPartOfABlock);
         out.accept("building_wand_keeps_each_players_first_corner", WandTests::buildingWandKeepsEachPlayersFirstCorner);
         out.accept("mining_wand_dirt_mode_clears_grass_plants", WandTests::miningWandDirtModeClearsGrassPlants);
         out.accept("mining_wand_dirt_mode_takes_every_soil", WandTests::miningWandDirtModeTakesEverySoil);
@@ -121,6 +125,55 @@ final class WandTests {
 
         helper.assertBlockPresent(Blocks.AIR, poorGap);
         helper.assertValueEqual(player.getItemInHand(InteractionHand.MAIN_HAND).getDamageValue(), 1, "the wand should not wear when it refuses to build");
+
+        helper.succeed();
+    }
+
+    /**
+     * A block holding several of its item, like four candles, is copied whole, so each copy costs that many;
+     * at one item a copy the wand turned one candle into four. A bottom slab is one slab, not the two of a double.
+     */
+    private static void buildingWandChargesForEveryPartOfABlock(GameTestHelper helper) {
+        final BlockPos start = new BlockPos(2, 1, 2);
+        final BlockPos gap = new BlockPos(2, 1, 3);
+        final BlockPos end = new BlockPos(2, 1, 4);
+        final BlockPos slabStart = new BlockPos(6, 1, 2);
+        final BlockPos slabGap = new BlockPos(6, 1, 3);
+        final BlockPos slabEnd = new BlockPos(6, 1, 4);
+
+        final BlockState fourCandles = Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 4);
+        helper.setBlock(start, fourCandles);
+        helper.setBlock(end, fourCandles);
+        helper.setBlock(slabStart, Blocks.STONE_SLAB);
+        helper.setBlock(slabEnd, Blocks.STONE_SLAB);
+
+        WandBuildingItem wand = WandsItems.BUILDING_WAND.get();
+        ItemStack stack = new ItemStack(wand);
+        ServerPlayer player = survivalPlayer(helper, stack);
+        stand(helper, player, new BlockPos(4, 1, 3));
+        wand.onCraftedBy(stack, player);
+
+        // One short of the four the gap takes.
+        player.getInventory().add(new ItemStack(Items.CANDLE, 3));
+        useOnTopOf(helper, player, start);
+        useOnTopOf(helper, player, end);
+
+        helper.assertBlockPresent(Blocks.AIR, gap);
+        helper.assertValueEqual(countInInventory(player, Items.CANDLE), 3, "candles left after the wand refused to build four from three");
+
+        player.getInventory().add(new ItemStack(Items.CANDLE, 3));
+        useOnTopOf(helper, player, start);
+        useOnTopOf(helper, player, end);
+
+        helper.assertBlockState(gap, state -> state == fourCandles, state -> Component.literal("four candles in the gap, not " + state));
+        helper.assertValueEqual(countInInventory(player, Items.CANDLE), 2, "candles left after the wand built a block of four");
+
+        player.getInventory().add(new ItemStack(Blocks.STONE_SLAB, 2));
+        useOnTopOf(helper, player, slabStart);
+        useOnTopOf(helper, player, slabEnd);
+
+        helper.assertBlockPresent(Blocks.STONE_SLAB, slabGap);
+        helper.assertValueEqual(countInInventory(player, Blocks.STONE_SLAB.asItem()), 1, "slabs left after the wand built one bottom slab");
 
         helper.succeed();
     }

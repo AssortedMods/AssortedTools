@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import com.grim3212.assorted.lib.util.NBTHelper;
 import com.grim3212.assorted.wands.Constants;
 import com.grim3212.assorted.wands.WandsCommonMod;
+import com.grim3212.assorted.wands.api.WandsTags;
 import com.grim3212.assorted.wands.api.util.WandCoord3D;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -76,10 +77,14 @@ public class WandBuildingItem extends WandItem {
 
     @Override
     protected boolean isIncompatible(BlockState state) {
-        return state.getBlock() == Blocks.AIR || state.getBlock() == Blocks.MOVING_PISTON || state.getBlock() == Blocks.PISTON_HEAD || state.getBlock() instanceof BedBlock || state.getBlock() instanceof DoorBlock || state.getBlock() instanceof SignBlock;
+        return state.is(WandsTags.BUILDING_INCOMPATIBLE_BLOCKS) || state.getBlock() == Blocks.AIR || state.getBlock() == Blocks.MOVING_PISTON || state.getBlock() == Blocks.PISTON_HEAD || state.getBlock() instanceof BedBlock || state.getBlock() instanceof DoorBlock || state.getBlock() instanceof SignBlock;
     }
 
     private boolean canPlace(Level world, BlockPos pos, BlockState state, Player player, InteractionHand hand) {
+        // Already built. Candles and petals pop like a torch, so without this the clicked corners were replaced and paid for again.
+        if (world.getBlockState(pos) == state) {
+            return false;
+        }
         if (canBreak(world, pos, player.getItemInHand(hand))) {
             // Probably will need to be changed
             if (player.getAbilities().mayBuild)

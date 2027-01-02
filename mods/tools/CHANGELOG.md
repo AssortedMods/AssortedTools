@@ -1,5 +1,12 @@
 # Changelog
 
+## 13.1.1
+
+- Includes Assorted Wands 2.0.2. The building wand takes as many items as each block it places holds, so
+  candles, pink petals, sea pickles and the like can no longer be multiplied with it, and a single slab costs
+  one slab. It leaves blocks already in place alone. Blocks in the new
+  `assortedwands:wands/building_incompatible_blocks` tag can't be built with
+
 ## 13.1.0
 
 - Includes Assorted Buckets 2.1.0, Assorted Gear Sets 2.1.0, Assorted Hammers 2.1.0, Assorted Machetes 2.1.0,
