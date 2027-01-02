@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "assortedwands:building_wand_charges_for_every_part_of_a_block",
+  "structure": "assortedwands:test_box",
+  "max_ticks": 1,
+  "setup_ticks": 0,
+  "required": true
+}

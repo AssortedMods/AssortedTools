@@ -6,6 +6,7 @@ import com.grim3212.assorted.lib.util.NBTHelper;
 import com.grim3212.assorted.wands.WandsCommonMod;
 import com.grim3212.assorted.wands.api.util.WandCoord3D;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -20,11 +21,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Random;
 
 public abstract class WandItem extends Item implements ISwitchModes {
@@ -35,6 +41,9 @@ public abstract class WandItem extends Item implements ISwitchModes {
      */
     protected static final String START_KEY = "Start";
     protected static final String FIRST_USE_KEY = "firstUse";
+
+    /** The properties that count how many of an item share one block, each of which is placed with one more of it. */
+    private static final List<IntegerProperty> STACKED_AMOUNTS = List.of(BlockStateProperties.CANDLES, BlockStateProperties.FLOWER_AMOUNT, BlockStateProperties.SEGMENT_AMOUNT, BlockStateProperties.PICKLES, BlockStateProperties.EGGS, BlockStateProperties.LAYERS);
 
     protected final boolean reinforced;
     protected Random rand;
@@ -54,9 +63,27 @@ public abstract class WandItem extends Item implements ISwitchModes {
         return Services.LEVEL_PROPERTIES.getCloneItemStack(state, world, BlockPos.ZERO, player);
     }
 
+    /**
+     * How many of its item one block of this state is made of. The wand places a copy of the clicked state,
+     * so four candles in a block have to cost four candles.
+     */
     public int getNeededCount(BlockState state) {
         if (state.getBlock() instanceof SlabBlock) {
-            return 2;
+            return state.getValue(SlabBlock.TYPE) == SlabType.DOUBLE ? 2 : 1;
+        }
+        if (state.getBlock() instanceof MultifaceBlock) {
+            int faces = 0;
+            for (Direction direction : Direction.values()) {
+                if (MultifaceBlock.hasFace(state, direction)) {
+                    faces++;
+                }
+            }
+            return Math.max(faces, 1);
+        }
+        for (IntegerProperty amount : STACKED_AMOUNTS) {
+            if (state.hasProperty(amount)) {
+                return state.getValue(amount);
+            }
         }
         return 1;
     }

@@ -26,6 +26,7 @@ public class WandsBlockTagProvider extends LibBlockTagProvider {
                 .add(BuiltInRegistries.BLOCK.getResourceKey(Blocks.SPAWNER).orElseThrow())
                 .addOptionalTag(LibCommonTags.Blocks.ORES)
                 .addOptionalTag(LibCommonTags.Blocks.CHESTS);
+        tagger.apply(WandsTags.BUILDING_INCOMPATIBLE_BLOCKS);
         tagger.apply(WandsTags.MINING_SURFACE_BLOCKS)
                 .addOptionalTag(LibCommonTags.Blocks.ORES);
     }
